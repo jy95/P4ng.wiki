@@ -81,22 +81,29 @@ __side__ only represents the place of a player regarding to the others, clockwis
 - __score__ is the player's score
 - other propriety might be added if the need arises
 
-![fig. 1](https://github.com/jy95/P4ng/blob/master/img_1.png?raw=true "fig. 1")
+![fig. 1 - pseudo-screenshots](https://github.com/jy95/P4ng/blob/master/img_1.png?raw=true "fig. 1")  
+_A, B, C and D are pseudo-screenshots of the same "game" at the same moment. The screenshot part is the black square, the rest is there as metadata._
 
 ### _3.B. Client_
   As is the use in Nodejs developpement, the application should be divided in several modules:
   - __game-logic.js__, containing the actual game logic (paddles and ball behavior) and __"game"__ state.
-  - __game-to-screen.js__, used to render on screen the current state of the game contained in __game-logic.js__
-  - __game-to-server.js__, whose responsibility is to manage realtime incoming and outgoing data
-  - __game-control.js__, whose responsibility is to manage everything keyboard/controller related
+  - __game-view.js__, used to render on screen the current state of the game contained in __game-logic.js__
+  - __game-to-server.js__, whose responsibility is to update __server.js__ with data from __game-logic.js__
+  - __server-to-game.js__, whose responsibility is to update __game-logic.js__ with data from __server.js__
+  - __game-controller.js__, whose responsibility is to manage everything keyboard/controller related
   - __lobby-logic.js__, where the logic behind the creation of a game and information regarding other players are stored
-  - __lobby-to-screen.js__, used to render the data and functionalities offered by __lobby-logic.js__
-  - __lobby-to-server.js__, whose responsibility is to transmit info stored in __lobby-logic.js__ to the server, and update __lobby-logic.js__ with info received from the server
-  - __lobby-control.js__, used to transmit changes in the graphical interface to __lobby-logic.js__
+  - __lobby-view.js__, used to render the data and functionalities offered by __lobby-logic.js__
+  - __server-to-lobby.js__, whose responsibility is to update __lobby-logic.js__ with info received from the server
+  - __lobby-to-server.js__, whose responsibility is to update __server.js__ with info received from lobby.js
+  - __lobby-controller.js__, used to transmit changes in the graphical interface to __lobby-logic.js__
 
 
-  The application thus follows an MVC pattern, where the modules which file name contain _logic_ are the Models, _screen_ are the Views, _server_ and _control_ are the Controllers.
+  The application thus follows an MVC pattern, where the modules which file name contain _logic_ are the Models, _view_ are the Views, _to-server_, _server-to_ and _controller_ are the Controllers.
   The directory architecture should reflect that.
+
+  ![fig. 2 - orga mvc](https://github.com/jy95/P4ng/blob/master/orga_mvc_1.png?raw=true "fig. 2")  
+  _The arrows shows who is listening to who, meaning the dataflow actually goes the opposite way: some data goes from game-logic.js to game-view.js, and other data go from game-controller.js to game-logic.js.  
+  Server.js could be considered part of the model, but I feel like he's a bit of a weirdo so I made it purple because it's the color of weird people like Gogol Bordello._
 
   A __main.js__ module should also be created to initiate components.
 

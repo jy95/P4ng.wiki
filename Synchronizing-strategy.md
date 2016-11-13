@@ -74,7 +74,7 @@ We can cleverly call it _previousPosition_, and the actual position will be refe
 - Else, it will compute it using _f(currentPosition, ballPosition)_
 
 
- Since a short online research shows that the previous situation is pretty rare, the solution might be slightly more complicated:
+Since a short online research shows that the previous situation is pretty rare, the solution might be slightly more complicated:
 - Each player will keep an incremental ID for the ball state and each paddle state .
 - At every update, the ID is incremented
 - On collision, if the latest available paddleStateID for the hit paddle doesn't match the ball ID, the ball requests to be warned when a matching stateID is received for the hit paddle.
